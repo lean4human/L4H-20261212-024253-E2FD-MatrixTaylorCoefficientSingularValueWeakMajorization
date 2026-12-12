@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ be an integer, let $A$ and $B$ be arbitrary complex Hermitian $n\\times n$ matrices",
+      "id": "matrix-inputs",
+      "lean_fragment": "∀ (n : ℕ), 1 ≤ n →\n    ∀ (A B : Matrix (Fin n) (Fin n) ℂ)\n      (hA : A.IsHermitian) (hB : B.IsHermitian)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and let $k\\ge 3$ be an integer.",
+      "id": "order",
+      "lean_fragment": "(hA : A.IsHermitian) (hB : B.IsHermitian) (k : ℕ), 3 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $H=A+B$ and define the ordered binomial sum\n$$Q_k=\\sum_{p=0}^{k}\\binom{k}{p}A^pB^{k-p}.$$",
+      "id": "ordered-binomial-sum",
+      "lean_fragment": "let Q : Matrix (Fin n) (Fin n) ℂ :=\n        ∑ p ∈ Finset.range (k + 1), ((k.choose p : ℕ) : ℂ) • (A ^ p * B ^ (k - p))\n      let hH : ((A + B) ^ k).IsHermitian := (hA.add hB).pow k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\lambda_1(H^k)\\ge\\cdots\\ge\\lambda_n(H^k)$ for the eigenvalues of $H^k$",
+      "id": "eigenvalue-list",
+      "lean_fragment": "let hH : ((A + B) ^ k).IsHermitian := (hA.add hB).pow k\n      let hGram : (Qᴴ * Q).IsHermitian := by\n        change (Qᴴ * Q)ᴴ = Qᴴ * Q\n        rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]\n      ∀ r : ℕ, 1 ≤ r → r ≤ n →\n        (∑ i : Fin (Fintype.card (Fin n)),\n          if i.val < r then hH.eigenvalues₀ i else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\sigma_1(Q_k)\\ge\\cdots\\ge\\sigma_n(Q_k)$ for the singular values of $Q_k$, each listed with multiplicity.",
+      "id": "singular-value-list",
+      "lean_fragment": "let hGram : (Qᴴ * Q).IsHermitian := by\n        change (Qᴴ * Q)ᴴ = Qᴴ * Q\n        rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]\n      ∀ r : ℕ, 1 ≤ r → r ≤ n →\n        (∑ i : Fin (Fintype.card (Fin n)),\n          if i.val < r then hH.eigenvalues₀ i else 0) ≤\n        (∑ i : Fin (Fintype.card (Fin n)),\n          if i.val < r then Real.sqrt (hGram.eigenvalues₀ i) else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that $\\lambda(H^k)$ is weakly majorized by $\\sigma(Q_k)$ for every choice in the assumptions? Explicitly, does\n$$\\sum_{j=1}^{r}\\lambda_j(H^k)\\le\\sum_{j=1}^{r}\\sigma_j(Q_k)$$\nhold for every integer $r$ with $1\\le r\\le n$?",
+      "id": "prefix-comparison",
+      "lean_fragment": "∀ r : ℕ, 1 ≤ r → r ≤ n →\n        (∑ i : Fin (Fintype.card (Fin n)),\n          if i.val < r then hH.eigenvalues₀ i else 0) ≤\n        (∑ i : Fin (Fintype.card (Fin n)),\n          if i.val < r then Real.sqrt (hGram.eigenvalues₀ i) else 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-336dea897c05ff0406e049db4f3d2515725e81ff",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the question for arbitrary complex Hermitian inputs from order three onward. It compares every initial sum of the ordered eigenvalues with the corresponding initial sum of the ordered singular values.",
+      "credit": "Teng Zhang posed Problem One dot One and proved the third and fourth orders in Theorem Three dot Two and Theorem Four dot Three of the first preprint version. The paper applies the Fan–Hoffman inequality to pass from Hermitian parts to singular values.",
+      "motivation": "The Golden–Thompson inequality compares full matrix exponentials. Zhang asks whether a related spectral comparison holds at each Taylor order for a single exponential and the ordered product of two exponentials.",
+      "statement": "Set $H=A+B$ and define the ordered binomial sum\n$$Q_k=\\sum_{p=0}^{k}\\binom{k}{p}A^pB^{k-p}.$$\nWrite $\\lambda_1(H^k)\\ge\\cdots\\ge\\lambda_n(H^k)$ for the eigenvalues of $H^k$ and $\\sigma_1(Q_k)\\ge\\cdots\\ge\\sigma_n(Q_k)$ for the singular values of $Q_k$, each listed with multiplicity.\n\nIs it true that $\\lambda(H^k)$ is weakly majorized by $\\sigma(Q_k)$ for every choice in the assumptions? Explicitly, does\n$$\\sum_{j=1}^{r}\\lambda_j(H^k)\\le\\sum_{j=1}^{r}\\sigma_j(Q_k)$$\nhold for every integer $r$ with $1\\le r\\le n$?",
+      "title": "Weak majorization by singular values of matrix exponential Taylor coefficients"
+    },
+    "zh": {
+      "contribution": "冻结命题保留任意复厄米输入和从三阶起的所有阶数，将排序后的特征值与奇异值逐个前缀求和并比较。",
+      "credit": "Teng Zhang 在预印本第一版提出问题一点一，并在定理三点二和定理四点三证明三阶和四阶情形。论文借助 Fan–Hoffman 不等式从厄米部分的特征值比较得到奇异值比较。",
+      "motivation": "Golden–Thompson 不等式比较整个矩阵指数。Teng Zhang 进一步考察单个矩阵指数与两个矩阵指数的有序乘积能否逐阶作相应的谱比较。",
+      "statement": "令 $H=A+B$，定义有序二项式和\n$$Q_k=\\sum_{p=0}^{k}\\binom{k}{p}A^pB^{k-p}.$$\n将 $H^k$ 的特征值与 $Q_k$ 的奇异值分别按重数列出，并按非增顺序记作 $\\lambda_1(H^k)\\ge\\cdots\\ge\\lambda_n(H^k)$ 和 $\\sigma_1(Q_k)\\ge\\cdots\\ge\\sigma_n(Q_k)$。\n\n对于假设中的任意取值，$\\lambda(H^k)$ 是否都被 $\\sigma(Q_k)$ 弱主序支配？也就是说，以下不等式是否对每个满足 $1\\le r\\le n$ 的整数 $r$ 都成立？\n$$\\sum_{j=1}^{r}\\lambda_j(H^k)\\le\\sum_{j=1}^{r}\\sigma_j(Q_k).$$",
+      "title": "矩阵指数泰勒系数的特征值与奇异值弱主序比较"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024253-E2FD-MatrixTaylorCoefficientSingularValueWeakMajorization",
+  "review_scope": {
+    "boundary_cases": "Dimension one and orders three and four are included. Length one is the top-entry comparison, and full dimension retains the weak inequality. Repeated and zero spectral values count with multiplicity.",
+    "correspondence": {
+      "conclusion": "For every permitted choice, each initial sum of the ordered eigenvalues is at most the corresponding initial sum of the ordered singular values.",
+      "correspondence": "The finite range includes both binomial endpoints. The target’s zero-based index cutoff selects the source’s one-based prefix, and the inequality is in the same direction at every length.",
+      "definitions": "The paper orders both spectral lists nonincreasingly and forms the ordered binomial sum with the first input’s power on the left. Lean uses the ordered eigenvalues of the Hermitian power and ordered square roots of the Gram spectrum.",
+      "hypotheses": "All positive dimensions and arbitrary pairs of square complex Hermitian matrices are included. The integer order is at least three. Every positive prefix length up to the dimension is included.",
+      "reviewer": "site-review-uSYBHo7dc2BSv6CdVFuls4NqZLx2csPaDvA92Q5e6-U",
+      "scope": "The derivative formulation on page three is equivalent in the paper. Scaling both matrices by the reciprocal of the order factorial gives the coefficient formulation. Theorems Three dot Two and Four dot Three cover the third and fourth orders.",
+      "source_statement": "Teng Zhang, first preprint version, Section One, Problem One dot One on printed and PDF page three. The question uses the weak majorization convention on page one and the ordered binomial sum on page two."
+    },
+    "dependencies": "The frozen input imports Mathlib only. Matrix Hermiticity of the sum and its power and the conjugate transpose identities justify forming the two ordered spectra. The cited special cases and the Fan–Hoffman inequality belong to source history rather than the target assumptions.",
+    "domains": "The matrices have complex entries. The Hermitian power and positive semidefinite Gram matrix give real spectra, and the real square root produces the singular values. The dimensions, orders and prefix lengths are natural numbers with the stated bounds.",
+    "nonvacuity": "A one-dimensional pair of zero matrices at order three meets all assumptions and admits prefix length one. The definitions also admit singular and indefinite inputs and all dimensions and orders stated in the paper.",
+    "preparer": "site-publication-336dea897c05ff0406e049db4f3d2515725e81ff",
+    "reviewer": "site-review-uSYBHo7dc2BSv6CdVFuls4NqZLx2csPaDvA92Q5e6-U",
+    "source_sha256": "8a7852458dd65b1f7d2c9a0f69c9b3af9ec5e419341af40155f18ea1c57ca1e8",
+    "target_digest": "667b915d6473857baf537b935520af328cac34b8b37329af802d816abeb9257e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Teng Zhang"
+    ],
+    "locator": "Section One, Problem One dot One, printed and PDF page three.",
+    "path": "README.md",
+    "prior_credit": "Teng Zhang poses the question in Section One and proves the cubic and quartic cases in Theorem Three dot Two and Theorem Four dot Three. Corollaries Three dot Three and Four dot Four give those same cases in derivative form.",
+    "revision": "336dea897c05ff0406e049db4f3d2515725e81ff",
+    "sha256": "8a7852458dd65b1f7d2c9a0f69c9b3af9ec5e419341af40155f18ea1c57ca1e8"
+  },
+  "source_digest": "8a7852458dd65b1f7d2c9a0f69c9b3af9ec5e419341af40155f18ea1c57ca1e8",
+  "sources": {
+    "README.md": {
+      "sha256": "8a7852458dd65b1f7d2c9a0f69c9b3af9ec5e419341af40155f18ea1c57ca1e8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n →\n    ∀ (A B : Matrix (Fin n) (Fin n) ℂ)\n      (hA : A.IsHermitian) (hB : B.IsHermitian) (k : ℕ), 3 ≤ k →\n      let Q : Matrix (Fin n) (Fin n) ℂ :=\n        ∑ p ∈ Finset.range (k + 1), ((k.choose p : ℕ) : ℂ) • (A ^ p * B ^ (k - p))\n      let hH : ((A + B) ^ k).IsHermitian := (hA.add hB).pow k\n      let hGram : (Qᴴ * Q).IsHermitian := by\n        change (Qᴴ * Q)ᴴ = Qᴴ * Q\n        rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]\n      ∀ r : ℕ, 1 ≤ r → r ≤ n →\n        (∑ i : Fin (Fintype.card (Fin n)),\n          if i.val < r then hH.eigenvalues₀ i else 0) ≤\n        (∑ i : Fin (Fintype.card (Fin n)),\n          if i.val < r then Real.sqrt (hGram.eigenvalues₀ i) else 0)\n",
+    "state": "preparing",
+    "target_digest": "667b915d6473857baf537b935520af328cac34b8b37329af802d816abeb9257e"
+  },
+  "target_id": "proposition"
+}

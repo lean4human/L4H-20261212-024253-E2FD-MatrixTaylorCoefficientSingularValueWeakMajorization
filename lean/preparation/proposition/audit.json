@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included and dimension zero is excluded. Zero and scalar matrices are admitted in every positive dimension.",
+      "clause": "matrix-inputs",
+      "conclusion": "The same prefix comparison is required for every pair of matrices satisfying these assumptions.",
+      "definitions": "Using the same finite index type for rows and columns gives square matrices, and the scalar type is the complex field.",
+      "dependencies": "Mathlib supplies the finite matrix index type, the complex scalar field and the Hermitian predicate defined by conjugate transpose.",
+      "hypotheses": "The dimension bound and the individual Hermitian conditions are the input restrictions for this clause. Indefinite Hermitian inputs are included.",
+      "nonvacuity": "A pair of zero matrices gives admissible inputs at every positive dimension, so the Hermitian assumptions can always be met.",
+      "quantifiers": "The dimension is universally quantified over positive integers. Both matrices range independently over all inputs at that dimension.",
+      "scope_and_credit": "Section One of Teng Zhang’s preprint defines the complex Hermitian domain on page one and uses it in Problem One dot One on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The third and fourth orders are included, as are all odd and even orders from the fifth onward.",
+      "clause": "order",
+      "conclusion": "Each permitted order must satisfy the same prefix comparison with the power and ordered sum evaluated at that order.",
+      "definitions": "The same order is used for the matrix power and the upper limit of the ordered binomial sum.",
+      "dependencies": "The frozen target uses natural number order and natural exponents from Mathlib for both matrix expressions.",
+      "hypotheses": "The lower bound of three applies for every dimension and every Hermitian pair, without parity or commutation restrictions.",
+      "nonvacuity": "The order three meets the bound for every Hermitian pair, and the bound also permits arbitrarily large orders.",
+      "quantifiers": "A natural number is universally quantified for the order after the matrix inputs. The lower bound captures exactly the relevant integer orders.",
+      "scope_and_credit": "Zhang poses the universal range in Problem One dot One and supplies the third and fourth orders in Theorems Three dot Two and Four dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints include the pure power of each input. Since the index is at most the order, natural subtraction gives the exact complementary exponent.",
+      "clause": "ordered-binomial-sum",
+      "conclusion": "The ordered sum supplies the singular value list, and the power of the matrix sum supplies the eigenvalue list.",
+      "definitions": "The first matrix power stands on the left of the second matrix power. A natural binomial coefficient acts as a complex scalar.",
+      "dependencies": "Mathlib supplies the finite range, natural binomial coefficients, complex scalar action and ordered multiplication of square matrices.",
+      "hypotheses": "The previously fixed Hermitian inputs define their sum. Products in the binomial formula are defined for these inputs with their stated order.",
+      "nonvacuity": "Each allowed order gives a finite sum with both endpoints. If one input is zero, the other input’s matrix power remains as the only possibly nonzero term.",
+      "quantifiers": "The binomial index traverses every integer from zero through the fixed permitted order for each pair of input matrices.",
+      "scope_and_credit": "The sum and the matrix sum agree with the final display on page two of Zhang’s first preprint and are the objects used on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues occupy separate entries. Negative eigenvalues are retained, including for odd powers of indefinite sums.",
+      "clause": "eigenvalue-list",
+      "conclusion": "The resulting signed spectrum supplies the terms on the left of the weak majorization inequality.",
+      "definitions": "The eigenvalue function used by Lean lists the real eigenvalues of the Hermitian power in nonincreasing order, counting all multiplicities.",
+      "dependencies": "Mathlib supplies closure of the Hermitian predicate under addition and natural powers, and its ordered eigenvalue function supplies the real spectrum.",
+      "hypotheses": "The two Hermitian hypotheses give a Hermitian sum and hence a Hermitian natural power, which provides the eigenvalue function with its required proof.",
+      "nonvacuity": "At dimension one the list contains exactly the real scalar power. For example, a negative scalar sum at order three gives a negative entry.",
+      "quantifiers": "The ordered spectrum is formed anew at each dimension, input pair and order before any prefix is taken.",
+      "scope_and_credit": "Page one of the preprint orders the eigenvalue list, and Zhang applies that convention to the power of the Hermitian sum in Problem One dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero singular values and repeated positive singular values keep their multiplicities, so the right list still has the full dimension in rank deficient cases.",
+      "clause": "singular-value-list",
+      "conclusion": "Taking square roots preserves the nonincreasing order and supplies the real entries on the right side of the prefix comparison.",
+      "definitions": "The conjugate transpose multiplied by the ordered sum is its positive semidefinite Gram matrix. The nonnegative square root of each ordered Gram eigenvalue gives the singular value at that index.",
+      "dependencies": "Mathlib provides conjugate transpose, ordered Hermitian eigenvalues and the real square root. Nonnegativity of the Gram spectrum follows from the Gram construction.",
+      "hypotheses": "The Gram construction works for an arbitrary square complex ordered sum. Hermiticity follows from the conjugate transpose multiplication and involution identities.",
+      "nonvacuity": "Zero inputs give a zero ordered sum and a well-defined list of zero singular values, even though the Gram matrix is singular.",
+      "quantifiers": "For every allowed order and input pair, the construction provides one singular value for each index of the common finite matrix dimension.",
+      "scope_and_credit": "Zhang uses the ordered singular values on pages one and three. The Hermitian-part spectrum in Conjecture Five dot Five is a separate comparison in the same paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one compares the largest entries and full length compares the whole lists with the same weak inequality. Full length does not impose equality.",
+      "clause": "prefix-comparison",
+      "conclusion": "The sum of the largest specified number of eigenvalues of the power is at most the sum of the same number of singular values of the ordered binomial sum.",
+      "definitions": "The zero-based strict cutoff selects the same entries as the source’s one-based prefix. All later terms contribute zero to each finite sum.",
+      "dependencies": "The finite index type has cardinality equal to the matrix dimension. The strict cutoff and order on real sums implement the prefix inequality.",
+      "hypotheses": "Only the stated Hermitian assumptions and dimension, order and prefix bounds restrict the comparison.",
+      "nonvacuity": "The positive dimension guarantees an allowed prefix. At the one-dimensional zero input both sides are defined and equal at its unique prefix.",
+      "quantifiers": "Every positive integer prefix length up to the full dimension is quantified inside the universal dimension, input and order binders.",
+      "scope_and_credit": "The positive proposition is precisely Zhang’s Problem One dot One. Theorem Three dot Two and Theorem Four dot Three give the two partial cases available in this version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9f92f14c47aa8eb465910b3c0e6cdbb3d3f8a2971781bb5cf4c20cbe12948a0e",
+  "repository": "lean4human/L4H-20261212-024253-E2FD-MatrixTaylorCoefficientSingularValueWeakMajorization",
+  "reviewer_operation": "site-review-uSYBHo7dc2BSv6CdVFuls4NqZLx2csPaDvA92Q5e6-U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem One dot One on page three uses the arbitrary complex Hermitian matrices and weak majorization convention introduced on page one, and the ordered binomial sum on page two. The clauses cover every input, the minimum order, both spectral lists with multiplicity and each prefix inequality in its source direction. The derivative wording expresses the same matrices at the origin. The third and fourth orders are partial results in the paper and the separate conjecture on the Hermitian part concerns a different right-hand spectrum.",
+  "source_digest": "8a7852458dd65b1f7d2c9a0f69c9b3af9ec5e419341af40155f18ea1c57ca1e8",
+  "target_id": "proposition"
+}
