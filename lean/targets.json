@@ -24,6 +24,30 @@
           "value": "该问题考察 Golden–Thompson 不等式所启发的谱比较能否逐项推广到所有高阶泰勒系数。原论文证明了三阶和四阶情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one and orders three and four are included. Length one is the top-entry comparison, and full dimension retains the weak inequality. Repeated and zero spectral values count with multiplicity.",
+        "correspondence": {
+          "conclusion": "For every permitted choice, each initial sum of the ordered eigenvalues is at most the corresponding initial sum of the ordered singular values.",
+          "correspondence": "The finite range includes both binomial endpoints. The target’s zero-based index cutoff selects the source’s one-based prefix, and the inequality is in the same direction at every length.",
+          "definitions": "The paper orders both spectral lists nonincreasingly and forms the ordered binomial sum with the first input’s power on the left. Lean uses the ordered eigenvalues of the Hermitian power and ordered square roots of the Gram spectrum.",
+          "hypotheses": "All positive dimensions and arbitrary pairs of square complex Hermitian matrices are included. The integer order is at least three. Every positive prefix length up to the dimension is included.",
+          "reviewer": "site-review-uSYBHo7dc2BSv6CdVFuls4NqZLx2csPaDvA92Q5e6-U",
+          "scope": "The derivative formulation on page three is equivalent in the paper. Scaling both matrices by the reciprocal of the order factorial gives the coefficient formulation. Theorems Three dot Two and Four dot Three cover the third and fourth orders.",
+          "source_statement": "Teng Zhang, first preprint version, Section One, Problem One dot One on printed and PDF page three. The question uses the weak majorization convention on page one and the ordered binomial sum on page two."
+        },
+        "dependencies": "The frozen input imports Mathlib only. Matrix Hermiticity of the sum and its power and the conjugate transpose identities justify forming the two ordered spectra. The cited special cases and the Fan–Hoffman inequality belong to source history rather than the target assumptions.",
+        "domains": "The matrices have complex entries. The Hermitian power and positive semidefinite Gram matrix give real spectra, and the real square root produces the singular values. The dimensions, orders and prefix lengths are natural numbers with the stated bounds.",
+        "evidence": {
+          "audit_sha256": "02cca2878a38dc315e2aa53a81ce3bd2bbb8fc74106dcfeaa71cfd8aeeaf47e7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9f92f14c47aa8eb465910b3c0e6cdbb3d3f8a2971781bb5cf4c20cbe12948a0e"
+        },
+        "nonvacuity": "A one-dimensional pair of zero matrices at order three meets all assumptions and admits prefix length one. The definitions also admit singular and indefinite inputs and all dimensions and orders stated in the paper.",
+        "preparer": "site-publication-336dea897c05ff0406e049db4f3d2515725e81ff",
+        "reviewer": "site-review-uSYBHo7dc2BSv6CdVFuls4NqZLx2csPaDvA92Q5e6-U",
+        "source_sha256": "8a7852458dd65b1f7d2c9a0f69c9b3af9ec5e419341af40155f18ea1c57ca1e8",
+        "target_digest": "667b915d6473857baf537b935520af328cac34b8b37329af802d816abeb9257e"
+      },
       "source": {
         "authors": [
           "Teng Zhang"
@@ -34,7 +58,7 @@
         "revision": "336dea897c05ff0406e049db4f3d2515725e81ff",
         "sha256": "8a7852458dd65b1f7d2c9a0f69c9b3af9ec5e419341af40155f18ea1c57ca1e8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "667b915d6473857baf537b935520af328cac34b8b37329af802d816abeb9257e"
     }
   }
