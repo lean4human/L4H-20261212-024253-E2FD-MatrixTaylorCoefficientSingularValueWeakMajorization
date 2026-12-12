@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024253-E2FD-MatrixTaylorCoefficientSingularValueWeakMajorization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Set $H=A+B$ and define the ordered binomial sum\n$$Q_k=\\sum_{p=0}^{k}\\binom{k}{p}A^pB^{k-p}.$$\nWrite $\\lambda_1(H^k)\\ge\\cdots\\ge\\lambda_n(H^k)$ for the eigenvalues of $H^k$ and $\\sigma_1(Q_k)\\ge\\cdots\\ge\\sigma_n(Q_k)$ for the singular values of $Q_k$, each listed with multiplicity.\n\nIs it true that $\\lambda(H^k)$ is weakly majorized by $\\sigma(Q_k)$ for every choice in the assumptions? Explicitly, does\n$$\\sum_{j=1}^{r}\\lambda_j(H^k)\\le\\sum_{j=1}^{r}\\sigma_j(Q_k)$$\nhold for every integer $r$ with $1\\le r\\le n$?",
+          "title": "Weak majorization by singular values of matrix exponential Taylor coefficients",
+          "value": "The question tests whether the spectral comparison suggested by the Golden–Thompson inequality holds coefficient by coefficient at every higher order. The paper proves the cubic and quartic cases."
+        },
+        "zh": {
+          "statement": "令 $H=A+B$，定义有序二项式和\n$$Q_k=\\sum_{p=0}^{k}\\binom{k}{p}A^pB^{k-p}.$$\n将 $H^k$ 的特征值与 $Q_k$ 的奇异值分别按重数列出，并按非增顺序记作 $\\lambda_1(H^k)\\ge\\cdots\\ge\\lambda_n(H^k)$ 和 $\\sigma_1(Q_k)\\ge\\cdots\\ge\\sigma_n(Q_k)$。\n\n对于假设中的任意取值，$\\lambda(H^k)$ 是否都被 $\\sigma(Q_k)$ 弱主序支配？也就是说，以下不等式是否对每个满足 $1\\le r\\le n$ 的整数 $r$ 都成立？\n$$\\sum_{j=1}^{r}\\lambda_j(H^k)\\le\\sum_{j=1}^{r}\\sigma_j(Q_k).$$",
+          "title": "矩阵指数泰勒系数的特征值与奇异值弱主序比较",
+          "value": "该问题考察 Golden–Thompson 不等式所启发的谱比较能否逐项推广到所有高阶泰勒系数。原论文证明了三阶和四阶情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Teng Zhang"
+        ],
+        "locator": "Section One, Problem One dot One, printed and PDF page three.",
+        "path": "README.md",
+        "prior_credit": "Teng Zhang poses the question in Section One and proves the cubic and quartic cases in Theorem Three dot Two and Theorem Four dot Three. Corollaries Three dot Three and Four dot Four give those same cases in derivative form.",
+        "revision": "336dea897c05ff0406e049db4f3d2515725e81ff",
+        "sha256": "8a7852458dd65b1f7d2c9a0f69c9b3af9ec5e419341af40155f18ea1c57ca1e8"
+      },
+      "state": "preparing",
+      "target_digest": "667b915d6473857baf537b935520af328cac34b8b37329af802d816abeb9257e"
+    }
+  }
 }
